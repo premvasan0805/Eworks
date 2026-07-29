@@ -1489,6 +1489,532 @@ path.tn-district.is-selected {
     transform: scale(0.98);
 }
 
+/* District details page */
+.district-det-status-chip {
+    flex-shrink: 0;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+}
+
+.district-det-status-track {
+    background: #ECFDF5;
+    color: #059669;
+}
+
+.district-det-status-delayed {
+    background: #FFF7ED;
+    color: #C2410C;
+}
+
+.district-det-status-risk {
+    background: #FEF2F2;
+    color: #DC2626;
+}
+
+.district-det-body {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.district-det-hero {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #EFF6FF 0%, #F8FAFC 100%);
+    border: 1px solid #E2E8F0;
+}
+
+.district-det-hero-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: #1565C0;
+    color: #FFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.district-det-hero-icon .material-symbols-rounded {
+    font-size: 24px;
+}
+
+.district-det-kicker {
+    margin: 0 0 2px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    color: #94A3B8;
+}
+
+.district-det-hero-text h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: #0F172A;
+    line-height: 1.2;
+}
+
+.district-det-kpi-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.district-det-kpi {
+    background: #FFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 12px;
+    padding: 12px;
+}
+
+.district-det-kpi .label {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    color: #94A3B8;
+    margin-bottom: 4px;
+}
+
+.district-det-kpi strong {
+    font-size: 18px;
+    font-weight: 750;
+    color: #0F172A;
+}
+
+.district-det-progress-card {
+    background: #FFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 12px;
+    padding: 12px 14px;
+}
+
+.district-det-progress-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 650;
+    color: #334155;
+    margin-bottom: 8px;
+}
+
+.district-det-bar {
+    height: 8px;
+    border-radius: 999px;
+    background: #F1F5F9;
+    overflow: hidden;
+}
+
+.district-det-bar > span {
+    display: block;
+    height: 100%;
+    width: 0;
+    border-radius: 999px;
+    background: #1565C0;
+    transition: width 0.25s ease;
+}
+
+.district-det-section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.district-det-section-head h3 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+    color: #0F172A;
+}
+
+.district-det-link {
+    border: none;
+    background: transparent;
+    color: #1565C0;
+    font-size: 12px;
+    font-weight: 650;
+    cursor: pointer;
+    padding: 0;
+}
+
+.district-det-works-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.district-det-work-card {
+    padding: 12px;
+    margin: 0;
+}
+
+/* Edit Profile page */
+.profile-edit-body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-bottom: 28px;
+}
+
+.profile-edit-avatar-row {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 12px;
+    align-items: end;
+}
+
+.profile-edit-avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--info));
+    color: #FFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 800;
+    border: 2px solid #FFE066;
+}
+
+.profile-edit-section {
+    margin: 4px 0 0;
+    font-size: 13px;
+    font-weight: 700;
+    color: #0F172A;
+}
+
+.profile-edit-card {
+    background: #FFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 12px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.profile-edit-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.profile-edit-label {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    color: #94A3B8;
+    margin-bottom: 4px;
+}
+
+.profile-edit-card .form-control,
+.profile-edit-avatar-row .form-control {
+    font-size: 13px;
+    min-height: 40px;
+}
+
+.profile-edit-card textarea.form-control {
+    min-height: 72px;
+    resize: vertical;
+    line-height: 1.4;
+}
+
+.profile-edit-actions {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.profile-edit-actions .btn {
+    height: 44px;
+    justify-content: center;
+    gap: 6px;
+}
+
+/* Settings sub-pages */
+.settings-sub-body {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-bottom: 28px;
+}
+
+.settings-sub-panel[hidden] {
+    display: none !important;
+}
+
+.settings-sub-hint {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.45;
+    color: #64748B;
+}
+
+.settings-choice-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: #FFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 14px;
+    padding: 6px;
+}
+
+.settings-choice {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    border: none;
+    background: transparent;
+    border-radius: 10px;
+    padding: 12px 12px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #0F172A;
+    cursor: pointer;
+    text-align: left;
+}
+
+.settings-choice .material-symbols-rounded {
+    font-size: 20px;
+    color: transparent;
+}
+
+.settings-choice.active {
+    background: #EFF6FF;
+    color: #1565C0;
+}
+
+.settings-choice.active .material-symbols-rounded {
+    color: #1565C0;
+}
+
+.settings-sub-save {
+    width: 100%;
+    height: 44px;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 4px;
+}
+
+.settings-id-card {
+    background: linear-gradient(160deg, #0B3A6E 0%, #1565C0 55%, #1E88E5 100%);
+    color: #FFF;
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    box-shadow: 0 10px 24px rgba(21, 101, 192, 0.28);
+}
+
+.settings-id-card-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.settings-id-logo {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    object-fit: cover;
+    background: #FFF;
+}
+
+.settings-id-card-top strong {
+    display: block;
+    font-size: 14px;
+}
+
+.settings-id-card-top span {
+    display: block;
+    font-size: 11px;
+    opacity: 0.85;
+}
+
+.settings-id-card-body {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.settings-id-avatar {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.18);
+    border: 2px solid rgba(255, 255, 255, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 16px;
+    flex-shrink: 0;
+}
+
+.settings-id-card-body h3 {
+    margin: 0 0 2px;
+    font-size: 16px;
+}
+
+.settings-id-card-body p {
+    margin: 0;
+    font-size: 12px;
+    opacity: 0.9;
+}
+
+.settings-id-card-meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding-top: 4px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.settings-id-card-meta span {
+    display: block;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    opacity: 0.75;
+    margin-bottom: 2px;
+}
+
+.settings-id-card-meta strong {
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.settings-doc-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.settings-doc-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #FFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 12px;
+    padding: 12px;
+}
+
+.settings-doc-row > .material-symbols-rounded {
+    font-size: 22px;
+    color: #1565C0;
+}
+
+.settings-doc-row > div {
+    flex: 1;
+    min-width: 0;
+}
+
+.settings-doc-row strong {
+    display: block;
+    font-size: 13px;
+    color: #0F172A;
+}
+
+.settings-doc-row span {
+    display: block;
+    font-size: 11px;
+    color: #64748B;
+    margin-top: 2px;
+}
+
+.settings-doc-action {
+    border: 1px solid #DBEAFE;
+    background: #EFF6FF;
+    color: #1565C0;
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.settings-form-card {
+    background: #FFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 12px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.settings-form-card .form-control {
+    margin-bottom: 8px;
+    min-height: 40px;
+}
+
+.settings-logout-card {
+    background: #FFF;
+    border: 1px solid #FECACA;
+    border-radius: 14px;
+    padding: 28px 20px 24px;
+    text-align: center;
+}
+
+.settings-logout-card .material-symbols-rounded {
+    font-size: 40px;
+    color: #DC2626;
+}
+
+.settings-logout-card h3 {
+    margin: 14px 0 10px;
+    font-size: 17px;
+    color: #0F172A;
+}
+
+.settings-logout-card p {
+    margin: 0;
+    font-size: 13px;
+    color: #64748B;
+    line-height: 1.5;
+    padding: 0 6px;
+}
+
+.settings-logout-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 6px;
+}
+
+.settings-logout-actions .btn {
+    height: 48px;
+    min-height: 48px;
+    padding: 12px 16px;
+    box-sizing: border-box;
+}
+
+.settings-logout-confirm {
+    background: #DC2626 !important;
+    border-color: #DC2626 !important;
+}
+
 /* District Performance Property List */
 .grid-properties {
     display: grid;

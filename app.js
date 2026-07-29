@@ -3856,11 +3856,106 @@ function goHomeMoreAction(action) {
 
 
 function showDistrictDetails() {
+    const d = selectedDistrictData || TN_DISTRICT_DATA.Tirunelveli || TN_DISTRICT_DATA.Chengalpattu;
+    if (!d) {
+        showToast('dist_details', 'Select a district first', 'info');
+        return;
+    }
+    openDistrictDetails(d);
+}
 
-    const d = selectedDistrictData || TN_DISTRICT_DATA.Chengalpattu;
+function openDistrictDetails(d) {
+    const view = document.getElementById('district-detail-view');
+    if (!view || !d) return;
 
-    showToast('dist_details', `${d.name} report generated`, 'info');
+    const statusLabel = d.status === 'delayed' ? 'Delayed' : (d.status === 'at_risk' ? 'At Risk' : 'On Track');
+    const statusKey = d.status === 'delayed' ? 'delayed' : (d.status === 'at_risk' ? 'risk' : 'track');
 
+    const setText = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+    };
+
+    setText('district-det-name', d.name);
+    setText('district-det-heading', d.name);
+    setText('district-det-code', 'District overview');
+    setText('district-det-works', String(d.works));
+    setText('district-det-contracts', String(d.contracts));
+    setText('district-det-budget', d.budget);
+    setText('district-det-progress', `${d.progress}%`);
+    setText('district-det-progress-pct', `${d.progress}%`);
+
+    const statusEl = document.getElementById('district-det-status');
+    if (statusEl) {
+        statusEl.textContent = statusLabel;
+        statusEl.className = `district-det-status-chip district-det-status-${statusKey}`;
+    }
+
+    const fill = document.getElementById('district-det-progress-fill');
+    if (fill) fill.style.width = `${Math.max(0, Math.min(100, Number(d.progress) || 0))}%`;
+
+    const list = document.getElementById('district-det-works-list');
+    if (list) {
+        const needle = String(d.name || '').toLowerCase();
+        let related = (projects || []).filter(p => {
+            const hay = `${p.name || ''} ${p.division || ''} ${p.code || ''}`.toLowerCase();
+            return needle && hay.includes(needle);
+        });
+        if (!related.length) {
+            // Fallback sample rows so every district has a useful details page
+            related = [
+                {
+                    id: `dist-${d.id}-1`,
+                    name: `${d.name} Road Improvement Phase I`,
+                    code: `TN-HW-${String(d.id).slice(0, 3).toUpperCase()}-01`,
+                    status: d.status === 'delayed' ? 'delayed' : 'on-track',
+                    progress: Math.max(20, Math.min(95, (d.progress || 70) - 5)),
+                    budget: d.budget,
+                    contractor: 'PWD Division'
+                },
+                {
+                    id: `dist-${d.id}-2`,
+                    name: `${d.name} Bridge & Culvert Works`,
+                    code: `TN-HW-${String(d.id).slice(0, 3).toUpperCase()}-02`,
+                    status: d.status === 'at_risk' ? 'delayed' : 'on-track',
+                    progress: Math.max(15, Math.min(90, (d.progress || 70) - 12)),
+                    budget: '₹1.20 Cr',
+                    contractor: 'State Works Wing'
+                }
+            ].slice(0, Math.max(1, Math.min(3, d.works || 2)));
+        }
+
+        list.innerHTML = related.map(p => {
+            const chip = p.status === 'delayed' || p.status === 'at_risk'
+                ? '<span class="chip chip-warning" style="font-size:9px;padding:2px 6px;">Delayed</span>'
+                : '<span class="chip chip-success" style="font-size:9px;padding:2px 6px;">On Track</span>';
+            const openAttr = typeof p.id === 'number'
+                ? `onclick="closeDistrictDetails(); openProjectDetail(${p.id})"`
+                : '';
+            return `
+                <div class="card district-det-work-card" ${openAttr} style="${typeof p.id === 'number' ? 'cursor:pointer;' : ''}">
+                    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">
+                        <h4 style="font-size:13px;font-weight:700;color:#0F172A;margin:0;line-height:1.3;">${p.name}</h4>
+                        ${chip}
+                    </div>
+                    <p style="font-size:11px;color:#64748B;margin:0 0 8px;">Code: <strong>${p.code}</strong></p>
+                    <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:600;margin-bottom:4px;">
+                        <span>Progress</span><span>${p.progress}%</span>
+                    </div>
+                    <div style="height:6px;background:#F1F5F9;border-radius:3px;overflow:hidden;">
+                        <div style="width:${p.progress}%;height:100%;background:var(--primary);"></div>
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    view.classList.add('active');
+}
+
+function closeDistrictDetails() {
+    const view = document.getElementById('district-detail-view');
+    if (view) view.classList.remove('active');
 }
 
 
@@ -5068,73 +5163,218 @@ function setProfileFieldValue(id, value) {
 
 
 function toggleProfileEditMode() {
+    // Kept for compatibility — opens dedicated Edit Profile page
+    openEditProfile();
+}
 
-    profileEditMode = !profileEditMode;
+function openEditProfile() {
+    const view = document.getElementById('profile-edit-view');
+    if (!view) return;
 
-    // General Information stays read-only display; only contact/work fields toggle
-
-    const editableFields = [
-
-        'field-mobile', 'field-email', 'field-address', 'field-service', 'field-reporting'
-
-    ];
-
-    
-
-    editableFields.forEach(id => {
-
+    const setVal = (id, value) => {
         const el = document.getElementById(id);
+        if (el) el.value = value || '';
+    };
 
-        if (el && 'disabled' in el) el.disabled = !profileEditMode;
+    setVal('edit-profile-name', document.getElementById('profile-header-name')?.textContent?.trim() || 'Ramesh Kumar');
+    setVal('edit-profile-mobile', getProfileFieldValue('field-mobile'));
+    setVal('edit-profile-email', getProfileFieldValue('field-email'));
+    setVal('edit-profile-address', getProfileFieldValue('field-address'));
+    setVal('edit-profile-service', getProfileFieldValue('field-service'));
+    setVal('edit-profile-reporting', getProfileFieldValue('field-reporting'));
+    setVal('edit-profile-designation', getProfileFieldValue('field-designation'));
+    setVal('edit-profile-department', getProfileFieldValue('field-department'));
+    setVal('edit-profile-division', getProfileFieldValue('field-division'));
 
+    profileEditMode = true;
+    view.classList.add('active');
+}
+
+function closeEditProfile() {
+    const view = document.getElementById('profile-edit-view');
+    if (view) view.classList.remove('active');
+    profileEditMode = false;
+}
+
+/* ===== Settings sub-pages ===== */
+const SETTINGS_SUB_META = {
+    language: { title: 'Language', subtitle: 'App Preferences' },
+    theme: { title: 'Theme', subtitle: 'App Preferences' },
+    landing: { title: 'Default Landing Tab', subtitle: 'App Preferences' },
+    idcard: { title: 'Download ID Card', subtitle: 'Documents' },
+    documents: { title: 'Manage Documents', subtitle: 'Documents' },
+    password: { title: 'Change Password', subtitle: 'Account & Security' },
+    logout: { title: 'Logout', subtitle: 'Account & Security' }
+};
+
+const settingsPrefs = {
+    language: 'English',
+    theme: 'Light',
+    landing: 'Home'
+};
+
+function openSettingsSubPage(page) {
+    const view = document.getElementById('settings-sub-view');
+    if (!view || !SETTINGS_SUB_META[page]) return;
+
+    document.querySelectorAll('.settings-sub-panel').forEach(panel => {
+        panel.hidden = true;
     });
+    const panel = document.getElementById(`settings-panel-${page}`);
+    if (panel) panel.hidden = false;
 
+    const meta = SETTINGS_SUB_META[page];
+    const titleEl = document.getElementById('settings-sub-title');
+    const subEl = document.getElementById('settings-sub-subtitle');
+    if (titleEl) titleEl.textContent = meta.title;
+    if (subEl) subEl.textContent = meta.subtitle;
 
-
-    const btnText = document.getElementById('btn-edit-text');
-
-    const btnIcon = document.getElementById('edit-mode-icon');
-
-    
-
-    if (profileEditMode) {
-
-        if (btnText) btnText.innerHTML = '<strong style="color: var(--success);">Save Profile Changes</strong>';
-
-        if (btnIcon) {
-
-            btnIcon.textContent = 'save';
-
-            btnIcon.style.color = 'var(--success)';
-
-        }
-
-        showToast('edit_enabled', 'You can update Contact & Work details. General Information is view-only.', 'info');
-
-    } else {
-
-        if (btnText) btnText.innerHTML = '<span style="font-weight: 600; color: #334155;">Edit Profile</span>';
-
-        if (btnIcon) {
-
-            btnIcon.textContent = 'edit';
-
-            btnIcon.style.color = 'var(--secondary)';
-
-        }
-
-        const desg = getProfileFieldValue('field-designation');
-
-        const dept = getProfileFieldValue('field-department');
-
-        updateOfficerDesignation(desg);
-
-        updateOfficerDepartment(dept);
-
-        showToast('edit_disabled', 'Profile changes saved successfully!', 'success');
-
+    if (page === 'language' || page === 'theme' || page === 'landing') {
+        syncSettingsChoiceUI(page, settingsPrefs[page]);
+    }
+    if (page === 'idcard') {
+        populateSettingsIdCard();
+    }
+    if (page === 'password') {
+        ['settings-pass-current', 'settings-pass-new', 'settings-pass-confirm'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.value = '';
+        });
     }
 
+    view.classList.add('active');
+}
+
+function closeSettingsSubPage() {
+    const view = document.getElementById('settings-sub-view');
+    if (view) view.classList.remove('active');
+}
+
+function syncSettingsChoiceUI(page, value) {
+    const panel = document.getElementById(`settings-panel-${page}`);
+    if (!panel) return;
+    panel.querySelectorAll('.settings-choice').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.value === value);
+    });
+}
+
+function selectSettingsChoice(page, btn) {
+    if (!btn) return;
+    const panel = document.getElementById(`settings-panel-${page}`);
+    if (!panel) return;
+    panel.querySelectorAll('.settings-choice').forEach(el => el.classList.remove('active'));
+    btn.classList.add('active');
+}
+
+function getSelectedSettingsChoice(page) {
+    const active = document.querySelector(`#settings-panel-${page} .settings-choice.active`);
+    return active ? active.dataset.value : settingsPrefs[page];
+}
+
+function saveSettingsPreference(page) {
+    const value = getSelectedSettingsChoice(page);
+    settingsPrefs[page] = value;
+
+    if (page === 'language') {
+        const el = document.getElementById('settings-lang-value');
+        if (el) el.textContent = value;
+        showToast('settings_lang', `Language set to ${value}`, 'success');
+    } else if (page === 'theme') {
+        const el = document.getElementById('settings-theme-value');
+        if (el) el.textContent = value;
+        document.documentElement.setAttribute('data-theme', value.toLowerCase());
+        showToast('settings_theme', `Theme set to ${value}`, 'success');
+    } else if (page === 'landing') {
+        const el = document.getElementById('settings-landing-value');
+        if (el) el.textContent = value;
+        showToast('settings_landing', `Default landing: ${value}`, 'success');
+    }
+
+    closeSettingsSubPage();
+}
+
+function populateSettingsIdCard() {
+    const setText = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val || '—';
+    };
+    setText('settings-id-name', document.getElementById('profile-header-name')?.textContent?.trim() || 'Ramesh Kumar');
+    setText('settings-id-role', getProfileFieldValue('field-designation') || 'Assistant Engineer');
+    setText('settings-id-emp', getProfileFieldValue('field-empid') || 'TN-PWD-CE-01');
+    setText('settings-id-dept', getProfileFieldValue('field-department') || 'Highways Department');
+    setText('settings-id-div', getProfileFieldValue('field-division') || 'Chennai Circle');
+}
+
+function downloadOfficerIdCard() {
+    populateSettingsIdCard();
+    showToast('id_card', 'Downloading Officer ID Card PDF...', 'success');
+}
+
+function saveSettingsPassword() {
+    const current = (document.getElementById('settings-pass-current')?.value || '').trim();
+    const next = (document.getElementById('settings-pass-new')?.value || '').trim();
+    const confirm = (document.getElementById('settings-pass-confirm')?.value || '').trim();
+
+    if (!current || !next || !confirm) {
+        showToast('pass_missing', 'Fill all password fields', 'error');
+        return;
+    }
+    if (next.length < 6) {
+        showToast('pass_short', 'New password must be at least 6 characters', 'error');
+        return;
+    }
+    if (next !== confirm) {
+        showToast('pass_mismatch', 'New password and confirm password do not match', 'error');
+        return;
+    }
+
+    closeSettingsSubPage();
+    showToast('chg_pass', 'Password updated successfully', 'success');
+}
+
+function confirmOfficeLogout() {
+    closeSettingsSubPage();
+    if (typeof restoreRameshProfile === 'function') restoreRameshProfile();
+    document.querySelectorAll('.detail-view.active').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
+    const home = document.getElementById('screen-home');
+    if (home) home.classList.add('active');
+    document.querySelectorAll('.bottom-nav .nav-item').forEach(el => el.classList.remove('active'));
+    const navHome = document.getElementById('nav-home');
+    if (navHome) navHome.classList.add('active');
+    if (typeof showMobileLoginScreen === 'function') showMobileLoginScreen();
+    showToast('logout_action', 'Logged out of office account', 'info');
+}
+
+function saveEditProfile() {
+    const name = (document.getElementById('edit-profile-name')?.value || '').trim() || 'Ramesh Kumar';
+    const mobile = (document.getElementById('edit-profile-mobile')?.value || '').trim();
+    const email = (document.getElementById('edit-profile-email')?.value || '').trim();
+    const address = (document.getElementById('edit-profile-address')?.value || '').trim();
+    const service = (document.getElementById('edit-profile-service')?.value || '').trim();
+    const reporting = (document.getElementById('edit-profile-reporting')?.value || '').trim();
+    const designation = (document.getElementById('edit-profile-designation')?.value || '').trim();
+    const department = (document.getElementById('edit-profile-department')?.value || '').trim();
+    const division = (document.getElementById('edit-profile-division')?.value || '').trim();
+
+    setProfileFieldValue('field-mobile', mobile);
+    setProfileFieldValue('field-email', email);
+    setProfileFieldValue('field-address', address);
+    setProfileFieldValue('field-service', service);
+    setProfileFieldValue('field-reporting', reporting);
+    setProfileFieldValue('field-designation', designation);
+    setProfileFieldValue('field-department', department);
+    setProfileFieldValue('field-division', division);
+
+    const nameHeader = document.getElementById('profile-header-name');
+    if (nameHeader) nameHeader.textContent = name;
+    document.querySelectorAll('.profile-name').forEach(el => { el.textContent = name; });
+
+    if (designation) updateOfficerDesignation(designation);
+    if (department) updateOfficerDepartment(department);
+
+    closeEditProfile();
+    showToast('edit_disabled', 'Profile changes saved successfully!', 'success');
 }
 
 

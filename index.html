@@ -10,7 +10,7 @@
 
     <title>Eworks</title>
 
-    <link rel="stylesheet" href="styles.css?v=2.26.3">
+    <link rel="stylesheet" href="styles.css?v=2.26.7">
     <script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
 
     <style id="finance-polish-v2132">
@@ -2836,7 +2836,7 @@
 
 
 
-                    <button type="button" id="profile-edit-btn" class="mbook-new-btn" style="width: 100%; height: 42px; justify-content: center; gap: 6px; margin: 0 0 16px;" onclick="toggleProfileEditMode()">
+                    <button type="button" id="profile-edit-btn" class="mbook-new-btn" style="width: 100%; height: 42px; justify-content: center; gap: 6px; margin: 0 0 16px;" onclick="openEditProfile()">
 
                         <span class="material-symbols-rounded" id="edit-mode-icon" style="color: #FFF;">edit</span>
 
@@ -2876,37 +2876,37 @@
 
                             <div class="settings-card">
 
-                                <button type="button" class="settings-row" onclick="showToast('settings_lang', 'Language: English', 'info')">
+                                <button type="button" class="settings-row" onclick="openSettingsSubPage('language')">
 
                                     <span class="settings-row-icon" data-lucide="globe"></span>
 
                                     <span class="settings-row-main"><span class="settings-row-label">Language</span></span>
 
-                                    <span class="settings-trailing-text">English</span>
+                                    <span class="settings-trailing-text" id="settings-lang-value">English</span>
 
                                     <span class="settings-chevron" data-lucide="chevron-right"></span>
 
                                 </button>
 
-                                <button type="button" class="settings-row" onclick="showToast('settings_theme', 'Theme: Light', 'info')">
+                                <button type="button" class="settings-row" onclick="openSettingsSubPage('theme')">
 
                                     <span class="settings-row-icon" data-lucide="sun"></span>
 
                                     <span class="settings-row-main"><span class="settings-row-label">Theme</span></span>
 
-                                    <span class="settings-trailing-text">Light</span>
+                                    <span class="settings-trailing-text" id="settings-theme-value">Light</span>
 
                                     <span class="settings-chevron" data-lucide="chevron-right"></span>
 
                                 </button>
 
-                                <button type="button" class="settings-row" onclick="showToast('settings_landing', 'Default landing: Home', 'info')">
+                                <button type="button" class="settings-row" onclick="openSettingsSubPage('landing')">
 
                                     <span class="settings-row-icon" data-lucide="home"></span>
 
                                     <span class="settings-row-main"><span class="settings-row-label">Default Landing Tab</span></span>
 
-                                    <span class="settings-trailing-text">Home</span>
+                                    <span class="settings-trailing-text" id="settings-landing-value">Home</span>
 
                                     <span class="settings-chevron" data-lucide="chevron-right"></span>
 
@@ -2926,7 +2926,7 @@
 
                             <div class="settings-card">
 
-                                <button type="button" class="settings-row" onclick="showToast('id_card', 'Downloading Officer ID Card PDF...', 'success')">
+                                <button type="button" class="settings-row" onclick="openSettingsSubPage('idcard')">
 
                                     <span class="settings-row-icon" data-lucide="id-card"></span>
 
@@ -2936,7 +2936,7 @@
 
                                 </button>
 
-                                <button type="button" class="settings-row" onclick="showToast('settings_docs', 'Manage documents', 'info')">
+                                <button type="button" class="settings-row" onclick="openSettingsSubPage('documents')">
 
                                     <span class="settings-row-icon" data-lucide="file-text"></span>
 
@@ -3016,7 +3016,7 @@
 
                             <div class="settings-card">
 
-                                <button type="button" class="settings-row" onclick="showToast('chg_pass', 'Reset password link dispatched to email.', 'info')">
+                                <button type="button" class="settings-row" onclick="openSettingsSubPage('password')">
 
                                     <span class="settings-row-icon" data-lucide="key"></span>
 
@@ -3026,7 +3026,7 @@
 
                                 </button>
 
-                                <button type="button" class="settings-row settings-row-danger" onclick="showToast('logout_action', 'Logging out and restoring default Ramesh Kumar AE profile...', 'info'); if (typeof restoreRameshProfile === 'function') restoreRameshProfile();">
+                                <button type="button" class="settings-row settings-row-danger" onclick="openSettingsSubPage('logout')">
 
                                     <span class="settings-row-icon" data-lucide="log-out"></span>
 
@@ -4251,6 +4251,562 @@
                             Use Scan
 
                         </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- DISTRICT DETAILS -->
+
+            <div class="detail-view" id="district-detail-view">
+
+                <nav class="detail-header" aria-label="District details navigation">
+
+                    <button type="button" class="detail-nav-back" onclick="closeDistrictDetails()" aria-label="Back">
+
+                        <span class="material-symbols-rounded">arrow_back</span>
+
+                    </button>
+
+                    <div class="detail-nav-titles">
+
+                        <span class="detail-nav-title" id="district-det-name">District</span>
+
+                        <span class="detail-nav-code" id="district-det-code">District overview</span>
+
+                    </div>
+
+                    <span id="district-det-status" class="district-det-status-chip">On Track</span>
+
+                </nav>
+
+                <div class="detail-body district-det-body" id="district-det-body">
+
+                    <div class="district-det-hero">
+
+                        <div class="district-det-hero-icon" aria-hidden="true">
+
+                            <span class="material-symbols-rounded">location_on</span>
+
+                        </div>
+
+                        <div class="district-det-hero-text">
+
+                            <p class="district-det-kicker">Selected District</p>
+
+                            <h2 id="district-det-heading">District</h2>
+
+                        </div>
+
+                    </div>
+
+                    <div class="district-det-kpi-grid">
+
+                        <div class="district-det-kpi">
+
+                            <span class="label">Works</span>
+
+                            <strong id="district-det-works">—</strong>
+
+                        </div>
+
+                        <div class="district-det-kpi">
+
+                            <span class="label">Contracts</span>
+
+                            <strong id="district-det-contracts">—</strong>
+
+                        </div>
+
+                        <div class="district-det-kpi">
+
+                            <span class="label">Budget</span>
+
+                            <strong id="district-det-budget">—</strong>
+
+                        </div>
+
+                        <div class="district-det-kpi">
+
+                            <span class="label">Progress</span>
+
+                            <strong id="district-det-progress">—</strong>
+
+                        </div>
+
+                    </div>
+
+                    <div class="district-det-progress-card">
+
+                        <div class="district-det-progress-head">
+
+                            <span>Overall Progress</span>
+
+                            <span id="district-det-progress-pct">—</span>
+
+                        </div>
+
+                        <div class="district-det-bar" aria-hidden="true">
+
+                            <span id="district-det-progress-fill"></span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="district-det-section-head">
+
+                        <h3>Works in this district</h3>
+
+                        <button type="button" class="district-det-link" onclick="closeDistrictDetails(); switchTab('works'); switchWorksSubTab('list');">View all</button>
+
+                    </div>
+
+                    <div id="district-det-works-list" class="district-det-works-list"></div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- EDIT PROFILE -->
+
+            <div class="detail-view" id="profile-edit-view">
+
+                <nav class="detail-header" aria-label="Edit profile navigation">
+
+                    <button type="button" class="detail-nav-back" onclick="closeEditProfile()" aria-label="Back">
+
+                        <span class="material-symbols-rounded">arrow_back</span>
+
+                    </button>
+
+                    <div class="detail-nav-titles">
+
+                        <span class="detail-nav-title">Edit Profile</span>
+
+                        <span class="detail-nav-code">Update officer details</span>
+
+                    </div>
+
+                </nav>
+
+                <div class="detail-body profile-edit-body">
+
+                    <div class="profile-edit-avatar-row">
+
+                        <div class="profile-edit-avatar" aria-hidden="true">SA</div>
+
+                        <div>
+
+                            <label class="profile-edit-label" for="edit-profile-name">Full Name</label>
+
+                            <input type="text" class="form-control" id="edit-profile-name" autocomplete="name">
+
+                        </div>
+
+                    </div>
+
+                    <h3 class="profile-edit-section">Contact Information</h3>
+
+                    <div class="profile-edit-card">
+
+                        <div class="profile-edit-grid">
+
+                            <div>
+
+                                <label class="profile-edit-label" for="edit-profile-mobile">Mobile Number</label>
+
+                                <input type="text" class="form-control" id="edit-profile-mobile" inputmode="tel">
+
+                            </div>
+
+                            <div>
+
+                                <label class="profile-edit-label" for="edit-profile-email">Official Email</label>
+
+                                <input type="email" class="form-control" id="edit-profile-email">
+
+                            </div>
+
+                        </div>
+
+                        <div>
+
+                            <label class="profile-edit-label" for="edit-profile-address">Office Address</label>
+
+                            <textarea class="form-control" id="edit-profile-address" rows="3"></textarea>
+
+                        </div>
+
+                    </div>
+
+                    <h3 class="profile-edit-section">Work Information</h3>
+
+                    <div class="profile-edit-card">
+
+                        <div class="profile-edit-grid">
+
+                            <div>
+
+                                <label class="profile-edit-label" for="edit-profile-service">Years of Service</label>
+
+                                <input type="text" class="form-control" id="edit-profile-service">
+
+                            </div>
+
+                            <div>
+
+                                <label class="profile-edit-label" for="edit-profile-reporting">Reporting Officer</label>
+
+                                <input type="text" class="form-control" id="edit-profile-reporting">
+
+                            </div>
+
+                        </div>
+
+                        <div class="profile-edit-grid">
+
+                            <div>
+
+                                <label class="profile-edit-label" for="edit-profile-designation">Designation</label>
+
+                                <input type="text" class="form-control" id="edit-profile-designation">
+
+                            </div>
+
+                            <div>
+
+                                <label class="profile-edit-label" for="edit-profile-department">Department</label>
+
+                                <input type="text" class="form-control" id="edit-profile-department">
+
+                            </div>
+
+                        </div>
+
+                        <div>
+
+                            <label class="profile-edit-label" for="edit-profile-division">Division</label>
+
+                            <input type="text" class="form-control" id="edit-profile-division">
+
+                        </div>
+
+                    </div>
+
+                    <div class="profile-edit-actions">
+
+                        <button type="button" class="btn btn-outline" onclick="closeEditProfile()">Cancel</button>
+
+                        <button type="button" class="btn btn-primary" onclick="saveEditProfile()">
+
+                            <span class="material-symbols-rounded" style="font-size:18px;">save</span>
+
+                            Save Changes
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- SETTINGS SUB PAGES -->
+
+            <div class="detail-view" id="settings-sub-view">
+
+                <nav class="detail-header" aria-label="Settings page navigation">
+
+                    <button type="button" class="detail-nav-back" onclick="closeSettingsSubPage()" aria-label="Back">
+
+                        <span class="material-symbols-rounded">arrow_back</span>
+
+                    </button>
+
+                    <div class="detail-nav-titles">
+
+                        <span class="detail-nav-title" id="settings-sub-title">Settings</span>
+
+                        <span class="detail-nav-code" id="settings-sub-subtitle">Preferences</span>
+
+                    </div>
+
+                </nav>
+
+                <div class="detail-body settings-sub-body">
+
+                    <!-- Language -->
+
+                    <div class="settings-sub-panel" id="settings-panel-language" hidden>
+
+                        <p class="settings-sub-hint">Choose the language used across TN eWorks.</p>
+
+                        <div class="settings-choice-list" role="radiogroup" aria-label="Language">
+
+                            <button type="button" class="settings-choice active" data-value="English" onclick="selectSettingsChoice('language', this)">
+
+                                <span>English</span><span class="material-symbols-rounded">check</span>
+
+                            </button>
+
+                            <button type="button" class="settings-choice" data-value="தமிழ்" onclick="selectSettingsChoice('language', this)">
+
+                                <span>தமிழ் (Tamil)</span><span class="material-symbols-rounded">check</span>
+
+                            </button>
+
+                            <button type="button" class="settings-choice" data-value="हिन्दी" onclick="selectSettingsChoice('language', this)">
+
+                                <span>हिन्दी (Hindi)</span><span class="material-symbols-rounded">check</span>
+
+                            </button>
+
+                        </div>
+
+                        <button type="button" class="btn btn-primary settings-sub-save" onclick="saveSettingsPreference('language')">Save Language</button>
+
+                    </div>
+
+                    <!-- Theme -->
+
+                    <div class="settings-sub-panel" id="settings-panel-theme" hidden>
+
+                        <p class="settings-sub-hint">Pick how the app appearance should look.</p>
+
+                        <div class="settings-choice-list" role="radiogroup" aria-label="Theme">
+
+                            <button type="button" class="settings-choice active" data-value="Light" onclick="selectSettingsChoice('theme', this)">
+
+                                <span>Light</span><span class="material-symbols-rounded">check</span>
+
+                            </button>
+
+                            <button type="button" class="settings-choice" data-value="Dark" onclick="selectSettingsChoice('theme', this)">
+
+                                <span>Dark</span><span class="material-symbols-rounded">check</span>
+
+                            </button>
+
+                            <button type="button" class="settings-choice" data-value="System" onclick="selectSettingsChoice('theme', this)">
+
+                                <span>System default</span><span class="material-symbols-rounded">check</span>
+
+                            </button>
+
+                        </div>
+
+                        <button type="button" class="btn btn-primary settings-sub-save" onclick="saveSettingsPreference('theme')">Save Theme</button>
+
+                    </div>
+
+                    <!-- Landing tab -->
+
+                    <div class="settings-sub-panel" id="settings-panel-landing" hidden>
+
+                        <p class="settings-sub-hint">Screen opened after login.</p>
+
+                        <div class="settings-choice-list" role="radiogroup" aria-label="Default landing tab">
+
+                            <button type="button" class="settings-choice active" data-value="Home" onclick="selectSettingsChoice('landing', this)">
+
+                                <span>Home</span><span class="material-symbols-rounded">check</span>
+
+                            </button>
+
+                            <button type="button" class="settings-choice" data-value="Works" onclick="selectSettingsChoice('landing', this)">
+
+                                <span>Works</span><span class="material-symbols-rounded">check</span>
+
+                            </button>
+
+                            <button type="button" class="settings-choice" data-value="M-Book" onclick="selectSettingsChoice('landing', this)">
+
+                                <span>M-Book</span><span class="material-symbols-rounded">check</span>
+
+                            </button>
+
+                            <button type="button" class="settings-choice" data-value="Finance" onclick="selectSettingsChoice('landing', this)">
+
+                                <span>Finance</span><span class="material-symbols-rounded">check</span>
+
+                            </button>
+
+                            <button type="button" class="settings-choice" data-value="More" onclick="selectSettingsChoice('landing', this)">
+
+                                <span>More</span><span class="material-symbols-rounded">check</span>
+
+                            </button>
+
+                        </div>
+
+                        <button type="button" class="btn btn-primary settings-sub-save" onclick="saveSettingsPreference('landing')">Save Landing Tab</button>
+
+                    </div>
+
+                    <!-- ID Card -->
+
+                    <div class="settings-sub-panel" id="settings-panel-idcard" hidden>
+
+                        <div class="settings-id-card">
+
+                            <div class="settings-id-card-top">
+
+                                <img src="assets/tn_gov_logo.png" alt="" class="settings-id-logo">
+
+                                <div>
+
+                                    <strong>TN eWorks</strong>
+
+                                    <span>Govt. of Tamil Nadu · Officer ID</span>
+
+                                </div>
+
+                            </div>
+
+                            <div class="settings-id-card-body">
+
+                                <div class="settings-id-avatar">SA</div>
+
+                                <div>
+
+                                    <h3 id="settings-id-name">Ramesh Kumar</h3>
+
+                                    <p id="settings-id-role">Assistant Engineer</p>
+
+                                    <p id="settings-id-emp">TN-PWD-CE-01</p>
+
+                                </div>
+
+                            </div>
+
+                            <div class="settings-id-card-meta">
+
+                                <div><span>Department</span><strong id="settings-id-dept">Highways Department</strong></div>
+
+                                <div><span>Division</span><strong id="settings-id-div">Chennai Circle</strong></div>
+
+                            </div>
+
+                        </div>
+
+                        <button type="button" class="btn btn-primary settings-sub-save" onclick="downloadOfficerIdCard()">
+
+                            <span class="material-symbols-rounded" style="font-size:18px;">download</span>
+
+                            Download ID Card PDF
+
+                        </button>
+
+                    </div>
+
+                    <!-- Documents -->
+
+                    <div class="settings-sub-panel" id="settings-panel-documents" hidden>
+
+                        <p class="settings-sub-hint">Officer documents linked to this account.</p>
+
+                        <div class="settings-doc-list">
+
+                            <div class="settings-doc-row">
+
+                                <span class="material-symbols-rounded">badge</span>
+
+                                <div><strong>Officer ID Card</strong><span>PDF · 245 KB</span></div>
+
+                                <button type="button" class="settings-doc-action" onclick="downloadOfficerIdCard()">Download</button>
+
+                            </div>
+
+                            <div class="settings-doc-row">
+
+                                <span class="material-symbols-rounded">description</span>
+
+                                <div><strong>Joining Order</strong><span>PDF · 1.2 MB</span></div>
+
+                                <button type="button" class="settings-doc-action" onclick="showToast('doc_join', 'Downloading Joining Order...', 'success')">Download</button>
+
+                            </div>
+
+                            <div class="settings-doc-row">
+
+                                <span class="material-symbols-rounded">verified</span>
+
+                                <div><strong>Digital Signature Certificate</strong><span>P12 · 18 KB</span></div>
+
+                                <button type="button" class="settings-doc-action" onclick="showToast('doc_dsc', 'Downloading DSC...', 'success')">Download</button>
+
+                            </div>
+
+                            <div class="settings-doc-row">
+
+                                <span class="material-symbols-rounded">folder</span>
+
+                                <div><strong>Service Records</strong><span>ZIP · 4.8 MB</span></div>
+
+                                <button type="button" class="settings-doc-action" onclick="showToast('doc_service', 'Downloading Service Records...', 'success')">Download</button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Change password -->
+
+                    <div class="settings-sub-panel" id="settings-panel-password" hidden>
+
+                        <p class="settings-sub-hint">Update your office account password.</p>
+
+                        <div class="settings-form-card">
+
+                            <label class="profile-edit-label" for="settings-pass-current">Current Password</label>
+
+                            <input type="password" class="form-control" id="settings-pass-current" autocomplete="current-password">
+
+                            <label class="profile-edit-label" for="settings-pass-new">New Password</label>
+
+                            <input type="password" class="form-control" id="settings-pass-new" autocomplete="new-password">
+
+                            <label class="profile-edit-label" for="settings-pass-confirm">Confirm New Password</label>
+
+                            <input type="password" class="form-control" id="settings-pass-confirm" autocomplete="new-password">
+
+                        </div>
+
+                        <button type="button" class="btn btn-primary settings-sub-save" onclick="saveSettingsPassword()">Update Password</button>
+
+                    </div>
+
+                    <!-- Logout -->
+
+                    <div class="settings-sub-panel" id="settings-panel-logout" hidden>
+
+                        <div class="settings-logout-card">
+
+                            <span class="material-symbols-rounded">logout</span>
+
+                            <h3>Logout Office Account?</h3>
+
+                            <p>You will return to the login screen. Unsaved drafts on this device stay local.</p>
+
+                        </div>
+
+                        <div class="settings-logout-actions">
+
+                            <button type="button" class="btn btn-outline" onclick="closeSettingsSubPage()">Cancel</button>
+
+                            <button type="button" class="btn btn-primary settings-logout-confirm" onclick="confirmOfficeLogout()">Logout</button>
+
+                        </div>
 
                     </div>
 
@@ -6907,7 +7463,7 @@
 
     <!-- Interactive script -->
 
-    <script src="app.js?v=2.26.3"></script>
+    <script src="app.js?v=2.26.7"></script>
 
     <script src="https://unpkg.com/lucide@0.469.0"></script>
 
