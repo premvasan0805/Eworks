@@ -10,7 +10,7 @@
 
     <title>Eworks</title>
 
-    <link rel="stylesheet" href="styles.css?v=2.26.7">
+    <link rel="stylesheet" href="styles.css?v=2.26.9">
     <script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
 
     <style id="finance-polish-v2132">
@@ -353,7 +353,27 @@
 
       html.figma-capture-detail[data-figma-detail="roles"] #admin-roles,
 
-      html.figma-capture-detail[data-figma-detail="userdetail"] #admin-user-detail {
+      html.figma-capture-detail[data-figma-detail="userdetail"] #admin-user-detail,
+
+      html.figma-capture-detail[data-figma-detail="district"] #district-detail-view,
+
+      html.figma-capture-detail[data-figma-detail="profileedit"] #profile-edit-view,
+
+      html.figma-capture-detail[data-figma-detail="mbookscan"] #mbook-scan-view,
+
+      html.figma-capture-detail[data-figma-detail="settingslanguage"] #settings-sub-view,
+
+      html.figma-capture-detail[data-figma-detail="settingstheme"] #settings-sub-view,
+
+      html.figma-capture-detail[data-figma-detail="settingslanding"] #settings-sub-view,
+
+      html.figma-capture-detail[data-figma-detail="settingsidcard"] #settings-sub-view,
+
+      html.figma-capture-detail[data-figma-detail="settingsdocuments"] #settings-sub-view,
+
+      html.figma-capture-detail[data-figma-detail="settingspassword"] #settings-sub-view,
+
+      html.figma-capture-detail[data-figma-detail="settingslogout"] #settings-sub-view {
 
         display: flex !important;
 
@@ -6865,7 +6885,7 @@
 
                 </div>
 
-                <button type="button" class="admin-hierarchy-fab" aria-label="Add Zone">
+                <button type="button" class="admin-hierarchy-fab" aria-label="Add Zone" onclick="openAdminAddForm('zone')">
                     <span class="material-symbols-rounded">add</span>
                     <span class="admin-hierarchy-fab-label">Add Zone</span>
                 </button>
@@ -6953,7 +6973,7 @@
 
                 </div>
 
-                <button type="button" class="admin-units-fab" aria-label="Add Unit" onclick="showToast('add_unit','Add Unit form','info')">
+                <button type="button" class="admin-units-fab" aria-label="Add Unit" onclick="openAdminAddForm('unit')">
                     <span class="material-symbols-rounded">add</span>
                     <span class="admin-units-fab-label">Add Unit</span>
                 </button>
@@ -7031,7 +7051,7 @@
 
                 </div>
 
-                <button type="button" class="admin-users-fab" aria-label="Add User" onclick="showToast('add_user','Invite user','info')">
+                <button type="button" class="admin-users-fab" aria-label="Add User" onclick="openAdminAddForm('user')">
                     <span class="material-symbols-rounded">add</span>
                     <span class="admin-users-fab-label">Add User</span>
                 </button>
@@ -7226,6 +7246,176 @@
                         <button class="btn" style="flex: 1; height: 42px; font-size: 13px; background: var(--surface); border: 1px solid var(--border); color: var(--text-primary);" onclick="closeAdminScreen('roles')">Cancel</button>
                     </div>
 
+                </div>
+
+            </div>
+
+
+            <!-- ADMIN: ADD ZONE -->
+
+            <div class="detail-view admin-add-view" id="admin-add-zone">
+
+                <div class="detail-header">
+                    <button class="header-action-btn" onclick="closeAdminAddForm('zone')" style="padding: 0;" aria-label="Back">
+                        <span class="material-symbols-rounded">arrow_back</span>
+                    </button>
+                    <span class="heading" style="margin-bottom: 0">Add Zone</span>
+                </div>
+
+                <div class="detail-body admin-add-body">
+                    <div class="card admin-add-card">
+                        <div class="admin-form">
+                            <div class="form-group">
+                                <label class="form-label" for="add-zone-name">Zone Name *</label>
+                                <input type="text" class="form-control" id="add-zone-name" placeholder="e.g. South zone" autocomplete="off">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="add-zone-code">Zone Code *</label>
+                                <input type="text" class="form-control" id="add-zone-code" placeholder="e.g. SOUTH-801" autocomplete="off">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="add-zone-status">Status</label>
+                                <select class="form-control" id="add-zone-status">
+                                    <option value="active" selected>Active</option>
+                                    <option value="inactive">Inactive</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="add-zone-notes">Notes</label>
+                                <textarea class="form-control" id="add-zone-notes" rows="3" placeholder="Optional notes" style="resize: vertical; min-height: 72px;"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="admin-add-actions">
+                        <button type="button" class="btn btn-primary" onclick="saveAdminAddForm('zone')">Save Zone</button>
+                        <button type="button" class="btn admin-add-cancel" onclick="closeAdminAddForm('zone')">Cancel</button>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- ADMIN: ADD UNIT -->
+
+            <div class="detail-view admin-add-view" id="admin-add-unit">
+
+                <div class="detail-header">
+                    <button class="header-action-btn" onclick="closeAdminAddForm('unit')" style="padding: 0;" aria-label="Back">
+                        <span class="material-symbols-rounded">arrow_back</span>
+                    </button>
+                    <span class="heading" style="margin-bottom: 0">Add Unit</span>
+                </div>
+
+                <div class="detail-body admin-add-body">
+                    <div class="card admin-add-card">
+                        <div class="admin-form">
+                            <div class="form-group">
+                                <label class="form-label" for="add-unit-name">Unit Name *</label>
+                                <input type="text" class="form-control" id="add-unit-name" placeholder="e.g. Demo Division" autocomplete="off">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="add-unit-code">Unit Code *</label>
+                                <input type="text" class="form-control" id="add-unit-code" placeholder="e.g. TP-017" autocomplete="off">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="add-unit-level">Level *</label>
+                                <select class="form-control" id="add-unit-level">
+                                    <option value="circle">Circle</option>
+                                    <option value="division" selected>Division</option>
+                                    <option value="subdivision">Sub Division</option>
+                                    <option value="section">Section</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="add-unit-parent">Parent Unit *</label>
+                                <select class="form-control" id="add-unit-parent">
+                                    <option value="south-zone" selected>South zone</option>
+                                    <option value="circle">Circle</option>
+                                    <option value="demo-division">Demo Division</option>
+                                    <option value="demo-sub">Demo Sub Division</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="add-unit-status">Status</label>
+                                <select class="form-control" id="add-unit-status">
+                                    <option value="active" selected>Active</option>
+                                    <option value="inactive">Inactive</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="admin-add-actions">
+                        <button type="button" class="btn btn-primary" onclick="saveAdminAddForm('unit')">Save Unit</button>
+                        <button type="button" class="btn admin-add-cancel" onclick="closeAdminAddForm('unit')">Cancel</button>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- ADMIN: ADD USER -->
+
+            <div class="detail-view admin-add-view" id="admin-add-user">
+
+                <div class="detail-header">
+                    <button class="header-action-btn" onclick="closeAdminAddForm('user')" style="padding: 0;" aria-label="Back">
+                        <span class="material-symbols-rounded">arrow_back</span>
+                    </button>
+                    <span class="heading" style="margin-bottom: 0">Add User</span>
+                </div>
+
+                <div class="detail-body admin-add-body">
+                    <div class="card admin-add-card">
+                        <div class="admin-form">
+                            <div class="form-group">
+                                <label class="form-label" for="add-user-name">Full Name *</label>
+                                <input type="text" class="form-control" id="add-user-name" placeholder="e.g. Ramesh Kumar" autocomplete="name">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="add-user-username">Username *</label>
+                                <input type="text" class="form-control" id="add-user-username" placeholder="e.g. ramesh.ae" autocomplete="username">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="add-user-email">Email *</label>
+                                <input type="email" class="form-control" id="add-user-email" placeholder="name@townpanchayat.in" autocomplete="email">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="add-user-mobile">Mobile</label>
+                                <input type="tel" class="form-control" id="add-user-mobile" placeholder="+91 94440 12345" autocomplete="tel">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="add-user-role">Role *</label>
+                                <select class="form-control" id="add-user-role">
+                                    <option value="ae" selected>Assistant Engineer (AE)</option>
+                                    <option value="aee">Assistant Executive Engineer (AEE)</option>
+                                    <option value="se">Superintending Engineer (SE)</option>
+                                    <option value="admin">Admin</option>
+                                    <option value="director">Director</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="add-user-unit">Organization Unit</label>
+                                <select class="form-control" id="add-user-unit">
+                                    <option value="demo-section" selected>Demo Section</option>
+                                    <option value="demo-sub">Demo Sub Division</option>
+                                    <option value="demo-division">Demo Division</option>
+                                    <option value="circle">Circle</option>
+                                    <option value="south-zone">South zone</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="add-user-status">Status</label>
+                                <select class="form-control" id="add-user-status">
+                                    <option value="active" selected>Active</option>
+                                    <option value="inactive">Inactive</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="admin-add-actions">
+                        <button type="button" class="btn btn-primary" onclick="saveAdminAddForm('user')">Save User</button>
+                        <button type="button" class="btn admin-add-cancel" onclick="closeAdminAddForm('user')">Cancel</button>
+                    </div>
                 </div>
 
             </div>
@@ -7463,7 +7653,7 @@
 
     <!-- Interactive script -->
 
-    <script src="app.js?v=2.26.7"></script>
+    <script src="app.js?v=2.26.9"></script>
 
     <script src="https://unpkg.com/lucide@0.469.0"></script>
 

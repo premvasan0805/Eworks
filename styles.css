@@ -8193,6 +8193,64 @@ body.mbook-entry-open .mbook-new-sheet-head,
     color: var(--brand-blue);
 }
 
+/* Admin Add Zone / Unit / User forms */
+.admin-add-view {
+    z-index: 160;
+}
+
+.admin-add-body {
+    padding: 16px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.admin-add-card {
+    padding: 14px;
+    margin-bottom: 12px;
+}
+
+.admin-add-body .admin-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.admin-add-body .form-group {
+    margin-bottom: 0;
+}
+
+.admin-add-body .form-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+}
+
+.admin-add-body .form-control {
+    min-height: 42px;
+    font-size: 13px;
+}
+
+.admin-add-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-bottom: 12px;
+}
+
+.admin-add-actions .btn {
+    width: 100%;
+    min-height: 44px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.admin-add-cancel {
+    background: var(--surface) !important;
+    border: 1px solid var(--border) !important;
+    color: var(--text-primary) !important;
+}
+
 /* Contractors & Reports Center */
 .contractors-body,
 .reports-body,

@@ -757,6 +757,58 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 showAdminUserDetail(params.get('username') || 'south.ae');
 
+            } else if (detail === 'district' && typeof openDistrictDetails === 'function') {
+
+                const distId = params.get('districtId') || 'Tirunelveli';
+                const distData = (typeof TN_DISTRICT_DATA !== 'undefined' && TN_DISTRICT_DATA[distId])
+                    ? TN_DISTRICT_DATA[distId]
+                    : { id: distId, name: distId, status: 'on_track', works: 8, contracts: 2, budget: '₹3.40 Cr', progress: 75 };
+                openDistrictDetails(distData);
+
+            } else if (detail === 'profileedit' && typeof openEditProfile === 'function') {
+
+                openEditProfile();
+
+            } else if (detail === 'mbookscan' && typeof openMBookScan === 'function') {
+
+                if (typeof openProjectDetail === 'function') openProjectDetail(1);
+                openMBookScan();
+
+            } else if (detail === 'settingslanguage' && typeof openSettingsSubPage === 'function') {
+
+                if (typeof openSettingsScreen === 'function') openSettingsScreen();
+                openSettingsSubPage('language');
+
+            } else if (detail === 'settingstheme' && typeof openSettingsSubPage === 'function') {
+
+                if (typeof openSettingsScreen === 'function') openSettingsScreen();
+                openSettingsSubPage('theme');
+
+            } else if (detail === 'settingslanding' && typeof openSettingsSubPage === 'function') {
+
+                if (typeof openSettingsScreen === 'function') openSettingsScreen();
+                openSettingsSubPage('landing');
+
+            } else if (detail === 'settingsidcard' && typeof openSettingsSubPage === 'function') {
+
+                if (typeof openSettingsScreen === 'function') openSettingsScreen();
+                openSettingsSubPage('idcard');
+
+            } else if (detail === 'settingsdocuments' && typeof openSettingsSubPage === 'function') {
+
+                if (typeof openSettingsScreen === 'function') openSettingsScreen();
+                openSettingsSubPage('documents');
+
+            } else if (detail === 'settingspassword' && typeof openSettingsSubPage === 'function') {
+
+                if (typeof openSettingsScreen === 'function') openSettingsScreen();
+                openSettingsSubPage('password');
+
+            } else if (detail === 'settingslogout' && typeof openSettingsSubPage === 'function') {
+
+                if (typeof openSettingsScreen === 'function') openSettingsScreen();
+                openSettingsSubPage('logout');
+
             }
 
             if (tab === 'settings' && typeof openSettingsScreen === 'function') {
@@ -5838,7 +5890,12 @@ function closeTerms() {
 }
 
 function openAdminScreen(id) {
-    document.getElementById('admin-' + id).classList.add('active');
+    var view = document.getElementById('admin-' + id);
+    if (!view) {
+        console.warn('Admin screen missing:', id);
+        return;
+    }
+    view.classList.add('active');
     if (id === 'hierarchy') {
         initAdminHierarchyFilters();
         filterAdminHierarchyRows();
@@ -5846,7 +5903,70 @@ function openAdminScreen(id) {
 }
 
 function closeAdminScreen(id) {
-    document.getElementById('admin-' + id).classList.remove('active');
+    var view = document.getElementById('admin-' + id);
+    if (view) view.classList.remove('active');
+}
+
+function openAdminAddForm(kind) {
+    var view = document.getElementById('admin-add-' + kind);
+    if (!view) {
+        console.warn('Admin add form missing:', kind);
+        return;
+    }
+    // Clear fields for a fresh form
+    view.querySelectorAll('input, textarea').forEach(function (el) {
+        if (el.type === 'checkbox' || el.type === 'radio') {
+            el.checked = el.defaultChecked;
+        } else {
+            el.value = '';
+        }
+    });
+    view.querySelectorAll('select').forEach(function (el) {
+        var preferred = el.querySelector('option[selected]') || el.options[0];
+        if (preferred) el.value = preferred.value;
+    });
+    view.classList.add('active');
+}
+
+function closeAdminAddForm(kind) {
+    var view = document.getElementById('admin-add-' + kind);
+    if (view) view.classList.remove('active');
+}
+
+function saveAdminAddForm(kind) {
+    if (kind === 'zone') {
+        var zoneName = (document.getElementById('add-zone-name') || {}).value || '';
+        var zoneCode = (document.getElementById('add-zone-code') || {}).value || '';
+        if (!zoneName.trim() || !zoneCode.trim()) {
+            showToast('add_zone_req', 'Zone Name and Code are required', 'error');
+            return;
+        }
+        showToast('add_zone_ok', 'Zone "' + zoneName.trim() + '" saved', 'success');
+        closeAdminAddForm('zone');
+        return;
+    }
+    if (kind === 'unit') {
+        var unitName = (document.getElementById('add-unit-name') || {}).value || '';
+        var unitCode = (document.getElementById('add-unit-code') || {}).value || '';
+        if (!unitName.trim() || !unitCode.trim()) {
+            showToast('add_unit_req', 'Unit Name and Code are required', 'error');
+            return;
+        }
+        showToast('add_unit_ok', 'Unit "' + unitName.trim() + '" saved', 'success');
+        closeAdminAddForm('unit');
+        return;
+    }
+    if (kind === 'user') {
+        var fullName = (document.getElementById('add-user-name') || {}).value || '';
+        var username = (document.getElementById('add-user-username') || {}).value || '';
+        var email = (document.getElementById('add-user-email') || {}).value || '';
+        if (!fullName.trim() || !username.trim() || !email.trim()) {
+            showToast('add_user_req', 'Name, Username and Email are required', 'error');
+            return;
+        }
+        showToast('add_user_ok', 'User "' + username.trim() + '" invited', 'success');
+        closeAdminAddForm('user');
+    }
 }
 
 function showAdminUserDetail(username) {
