@@ -2698,10 +2698,16 @@ path.tn-district.is-selected {
 /* SVG Line chart container */
 .chart-container {
     width: 100%;
-    height: 100px;
+    height: auto;
     margin-top: 6px;
-    padding: 6px 4px 2px;
+    padding: 6px 4px 0;
     box-sizing: border-box;
+}
+
+.chart-container svg {
+    display: block;
+    width: 100%;
+    height: 72px;
 }
 
 .bills-trend-graph {
@@ -2738,7 +2744,7 @@ path.tn-district.is-selected {
 }
 
 #works-sub-dash > .card {
-    padding: 14px 16px;
+    padding: 12px 14px 10px;
     margin-bottom: 0;
     border-radius: 12px;
     border: 1px solid var(--border);
@@ -2834,12 +2840,19 @@ path.tn-district.is-selected {
 }
 
 #works-sub-dash .chart-container {
-    height: 100px;
-    padding: 8px 6px 2px;
-    margin-top: 2px;
+    height: auto;
+    padding: 6px 6px 2px;
+    margin-top: 4px;
+    margin-bottom: 0;
     background: #FAFBFC;
     border-radius: 10px;
     border: 1px solid #F1F5F9;
+}
+
+#works-sub-dash .chart-container svg {
+    display: block;
+    width: 100%;
+    height: 70px;
 }
 
 #screen-works .large-title {
@@ -8202,11 +8215,14 @@ body.mbook-entry-open .mbook-new-sheet-head,
     padding: 16px;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
+    display: block;
 }
 
 .admin-add-card {
     padding: 14px;
-    margin-bottom: 12px;
+    margin-bottom: 0;
+    flex: none;
+    height: auto;
 }
 
 .admin-add-body .admin-form {
@@ -8235,7 +8251,9 @@ body.mbook-entry-open .mbook-new-sheet-head,
     display: flex;
     flex-direction: column;
     gap: 8px;
-    padding-bottom: 12px;
+    margin-top: 4px;
+    padding-top: 4px;
+    padding-bottom: 0;
 }
 
 .admin-add-actions .btn {
@@ -8249,6 +8267,15 @@ body.mbook-entry-open .mbook-new-sheet-head,
     background: var(--surface) !important;
     border: 1px solid var(--border) !important;
     color: var(--text-primary) !important;
+}
+
+/* Keep parent FABs hidden while an add form is open */
+.detail-view.active ~ .admin-add-view.active ~ .detail-view .admin-hierarchy-fab,
+.detail-view.active:has(~ .admin-add-view.active) .admin-hierarchy-fab,
+#admin-hierarchy.active:has(~ #admin-add-zone.active) .admin-hierarchy-fab,
+#admin-org-units.active:has(~ #admin-add-unit.active) .admin-units-fab,
+#admin-users.active:has(~ #admin-add-user.active) .admin-users-fab {
+    display: none !important;
 }
 
 /* Contractors & Reports Center */

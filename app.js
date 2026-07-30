@@ -757,6 +757,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 showAdminUserDetail(params.get('username') || 'south.ae');
 
+            } else if (detail === 'addzone' && typeof openAdminAddForm === 'function') {
+
+                if (typeof openAdminScreen === 'function') openAdminScreen('hierarchy');
+                openAdminAddForm('zone');
+
+            } else if (detail === 'addunit' && typeof openAdminAddForm === 'function') {
+
+                if (typeof openAdminScreen === 'function') openAdminScreen('org-units');
+                openAdminAddForm('unit');
+
+            } else if (detail === 'adduser' && typeof openAdminAddForm === 'function') {
+
+                if (typeof openAdminScreen === 'function') openAdminScreen('users');
+                openAdminAddForm('user');
+
             } else if (detail === 'district' && typeof openDistrictDetails === 'function') {
 
                 const distId = params.get('districtId') || 'Tirunelveli';

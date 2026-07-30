@@ -10,7 +10,7 @@
 
     <title>Eworks</title>
 
-    <link rel="stylesheet" href="styles.css?v=2.26.9">
+    <link rel="stylesheet" href="styles.css?v=2.26.11">
     <script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
 
     <style id="finance-polish-v2132">
@@ -373,7 +373,13 @@
 
       html.figma-capture-detail[data-figma-detail="settingspassword"] #settings-sub-view,
 
-      html.figma-capture-detail[data-figma-detail="settingslogout"] #settings-sub-view {
+      html.figma-capture-detail[data-figma-detail="settingslogout"] #settings-sub-view,
+
+      html.figma-capture-detail[data-figma-detail="addzone"] #admin-add-zone,
+
+      html.figma-capture-detail[data-figma-detail="addunit"] #admin-add-unit,
+
+      html.figma-capture-detail[data-figma-detail="adduser"] #admin-add-user {
 
         display: flex !important;
 
@@ -1810,7 +1816,7 @@
 
                             <div class="chart-container">
 
-                                <svg viewBox="0 0 340 80" width="100%" height="100%">
+                                <svg viewBox="0 0 340 78" width="100%" height="70" preserveAspectRatio="none">
 
                                     <defs>
 
@@ -1824,29 +1830,29 @@
 
                                     </defs>
 
-                                    <line x1="0" y1="20" x2="340" y2="20" stroke="#F1F5F9" stroke-width="1" stroke-dasharray="3,3" />
+                                    <line x1="0" y1="18" x2="340" y2="18" stroke="#F1F5F9" stroke-width="1" stroke-dasharray="3,3" />
 
-                                    <line x1="0" y1="45" x2="340" y2="45" stroke="#F1F5F9" stroke-width="1" stroke-dasharray="3,3" />
+                                    <line x1="0" y1="40" x2="340" y2="40" stroke="#F1F5F9" stroke-width="1" stroke-dasharray="3,3" />
 
-                                    <line x1="0" y1="70" x2="340" y2="70" stroke="#F1F5F9" stroke-width="1" stroke-dasharray="3,3" />
-
-                                    
-
-                                    <path d="M 0,70 C 40,70 60,72 80,70 C 120,68 180,78 240,65 C 280,50 310,25 340,20 L 340,70 L 0,70 Z" fill="url(#works-chart-grad)" />
-
-                                    <path d="M 0,70 C 40,70 60,72 80,70 C 120,68 180,78 240,65 C 280,50 310,25 340,20" fill="none" stroke="#10B981" stroke-width="2.5" stroke-linecap="round" />
-
-                                    <circle cx="340" cy="20" r="3.5" fill="#10B981" />
+                                    <line x1="0" y1="62" x2="340" y2="62" stroke="#F1F5F9" stroke-width="1" stroke-dasharray="3,3" />
 
                                     
 
-                                    <text x="1" y="78" font-family="Inter" font-size="8" fill="#64748B" font-weight="700">Apr 2026</text>
+                                    <path d="M 0,62 C 40,62 60,64 80,62 C 120,60 180,68 240,55 C 280,42 310,22 340,18 L 340,62 L 0,62 Z" fill="url(#works-chart-grad)" />
 
-                                    <text x="80" y="78" font-family="Inter" font-size="8" fill="#64748B" font-weight="700">May 2026</text>
+                                    <path d="M 0,62 C 40,62 60,64 80,62 C 120,60 180,68 240,55 C 280,42 310,22 340,18" fill="none" stroke="#10B981" stroke-width="2.5" stroke-linecap="round" />
 
-                                    <text x="160" y="78" font-family="Inter" font-size="8" fill="#64748B" font-weight="700">Jun 2026</text>
+                                    <circle cx="340" cy="18" r="3.5" fill="#10B981" />
 
-                                    <text x="280" y="78" font-family="Inter" font-size="8" fill="#64748B" font-weight="700">Jul 2026</text>
+                                    
+
+                                    <text x="1" y="74" font-family="Inter" font-size="8" fill="#64748B" font-weight="700">Apr 2026</text>
+
+                                    <text x="80" y="74" font-family="Inter" font-size="8" fill="#64748B" font-weight="700">May 2026</text>
+
+                                    <text x="160" y="74" font-family="Inter" font-size="8" fill="#64748B" font-weight="700">Jun 2026</text>
+
+                                    <text x="280" y="74" font-family="Inter" font-size="8" fill="#64748B" font-weight="700">Jul 2026</text>
 
                                 </svg>
 
@@ -7284,11 +7290,11 @@
                                 <label class="form-label" for="add-zone-notes">Notes</label>
                                 <textarea class="form-control" id="add-zone-notes" rows="3" placeholder="Optional notes" style="resize: vertical; min-height: 72px;"></textarea>
                             </div>
+                            <div class="admin-add-actions">
+                                <button type="button" class="btn btn-primary" onclick="saveAdminAddForm('zone')">Save Zone</button>
+                                <button type="button" class="btn admin-add-cancel" onclick="closeAdminAddForm('zone')">Cancel</button>
+                            </div>
                         </div>
-                    </div>
-                    <div class="admin-add-actions">
-                        <button type="button" class="btn btn-primary" onclick="saveAdminAddForm('zone')">Save Zone</button>
-                        <button type="button" class="btn admin-add-cancel" onclick="closeAdminAddForm('zone')">Cancel</button>
                     </div>
                 </div>
 
@@ -7342,11 +7348,11 @@
                                     <option value="inactive">Inactive</option>
                                 </select>
                             </div>
+                            <div class="admin-add-actions">
+                                <button type="button" class="btn btn-primary" onclick="saveAdminAddForm('unit')">Save Unit</button>
+                                <button type="button" class="btn admin-add-cancel" onclick="closeAdminAddForm('unit')">Cancel</button>
+                            </div>
                         </div>
-                    </div>
-                    <div class="admin-add-actions">
-                        <button type="button" class="btn btn-primary" onclick="saveAdminAddForm('unit')">Save Unit</button>
-                        <button type="button" class="btn admin-add-cancel" onclick="closeAdminAddForm('unit')">Cancel</button>
                     </div>
                 </div>
 
@@ -7410,11 +7416,11 @@
                                     <option value="inactive">Inactive</option>
                                 </select>
                             </div>
+                            <div class="admin-add-actions">
+                                <button type="button" class="btn btn-primary" onclick="saveAdminAddForm('user')">Save User</button>
+                                <button type="button" class="btn admin-add-cancel" onclick="closeAdminAddForm('user')">Cancel</button>
+                            </div>
                         </div>
-                    </div>
-                    <div class="admin-add-actions">
-                        <button type="button" class="btn btn-primary" onclick="saveAdminAddForm('user')">Save User</button>
-                        <button type="button" class="btn admin-add-cancel" onclick="closeAdminAddForm('user')">Cancel</button>
                     </div>
                 </div>
 
@@ -7653,7 +7659,7 @@
 
     <!-- Interactive script -->
 
-    <script src="app.js?v=2.26.9"></script>
+    <script src="app.js?v=2.26.11"></script>
 
     <script src="https://unpkg.com/lucide@0.469.0"></script>
 
